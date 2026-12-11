@@ -1,0 +1,2132 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fresh Pizz' | Pizza à Emporter, Tacos & Snacks à Kénitra</title>
+  <!-- Load Tailwind CSS for responsive layout and utility styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Inter font family -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            sage: {
+              bg: '#eef5f2',
+              soft: '#dcebe5',
+              brand: '#3f7a68',
+              deep: '#2b594b',
+            },
+            slatecool: {
+              bg: '#edf3f8',
+              soft: '#d5e4f0',
+              brand: '#3b6998',
+              deep: '#27496d',
+            },
+            lavender: {
+              bg: '#f3f1fa',
+              soft: '#e3def5',
+              brand: '#645a9e',
+              deep: '#473f78',
+            },
+            ink: {
+              primary: '#1e293b',
+              secondary: '#475569',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Calm scrollbars and subtle 3D perspective/animations */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #eef5f2;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    .scene-3d {
+      perspective: 1100px;
+    }
+
+    .card-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+      will-change: transform;
+    }
+
+    .card-3d:hover {
+      transform: translateY(-6px) rotateX(3deg) rotateY(-3deg);
+      box-shadow: 0 22px 38px -14px rgba(30, 41, 59, 0.16);
+    }
+
+    .float-slow {
+      animation: floatGentle 5.5s ease-in-out infinite;
+    }
+
+    @keyframes floatGentle {
+      0%, 100% {
+        transform: translateY(0px) rotateZ(0deg);
+      }
+      50% {
+        transform: translateY(-7px) rotateZ(1.5deg);
+      }
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-card-in {
+      animation: fadeSlideUp 0.32s ease-out both;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .card-3d,
+      .card-3d:hover,
+      .float-slow,
+      .animate-card-in {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-sage-bg text-ink-primary font-sans antialiased selection:bg-lavender-soft selection:text-ink-primary">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-sage-bg/90 backdrop-blur-md border-b border-sage-soft text-ink-primary">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Logo -->
+      <a href="#top" class="flex items-center gap-2.5 group rounded-xl focus:outline-none">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sage-brand to-slatecool-brand flex items-center justify-center shadow-md shadow-sage-brand/20 text-white">
+          <!-- Inline SVG Pizza Emblem -->
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2C7.5 2 3.8 4.2 2 7.5L12 22l10-14.5C20.2 4.2 16.5 2 12 2z"></path>
+            <circle cx="12" cy="8" r="1.2" fill="currentColor"></circle>
+            <circle cx="9.5" cy="12" r="1.2" fill="currentColor"></circle>
+            <circle cx="14.5" cy="12.5" r="1.2" fill="currentColor"></circle>
+          </svg>
+        </div>
+        <div>
+          <span class="font-extrabold text-lg sm:text-xl tracking-tight block leading-none text-ink-primary">Fresh Pizz'</span>
+          <span class="text-[11px] text-sage-brand font-semibold tracking-wide">KÉNITRA • MAGHREB ARABI</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-ink-secondary" aria-label="Navigation principale">
+        <a href="#menu" class="hover:text-sage-brand transition-colors py-2">La Carte</a>
+        <a href="#galerie-visuelle" class="hover:text-slatecool-brand transition-colors py-2">Galerie &amp; Menu Visuel</a>
+        <a href="#qr-menu" class="hover:text-lavender-brand transition-colors py-2">QR Menu</a>
+        <a href="#avis" class="hover:text-sage-brand transition-colors py-2">Avis (4.9★)</a>
+        <a href="#contact" class="hover:text-slatecool-brand transition-colors py-2">Accès &amp; Horaires</a>
+      </nav>
+
+      <!-- Action Buttons: QR Modal & Cart Trigger -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button
+          id="openQrModalBtn"
+          type="button"
+          class="px-3 py-2 rounded-xl bg-lavender-bg hover:bg-lavender-soft border border-lavender-soft text-lavender-deep text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition cursor-pointer"
+          aria-label="Afficher le QR Menu"
+        >
+          <svg class="w-4 h-4 text-lavender-brand" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h7v7H3V3zm11 0h7v7h-7V3zM3 14h7v7H3v-7zm11 4h3v3h-3v-3zm4-4h3v3h-3v-3zm0 4h3v3h-3v-3z" />
+          </svg>
+          <span class="hidden sm:inline">QR Menu</span>
+        </button>
+
+        <button
+          id="openBasketBtn"
+          type="button"
+          class="px-3.5 py-2 rounded-xl bg-sage-brand hover:bg-sage-deep text-white text-xs sm:text-sm font-bold flex items-center gap-2 shadow-sm transition cursor-pointer"
+          aria-label="Ouvrir le panier de commande"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+          </svg>
+          <span>Panier</span>
+          <span id="headerBasketCount" class="bg-white/20 text-white text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section with Soft Cool 3-Color Palette & 3D Depth -->
+  <section id="top" class="relative overflow-hidden bg-gradient-to-br from-sage-bg via-slatecool-bg to-lavender-bg border-b border-sage-soft text-ink-primary scene-3d">
+    <!-- Decorative calm radial orbs -->
+    <div class="absolute -top-24 -right-24 w-96 h-96 bg-slatecool-soft/70 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-lavender-soft/70 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <!-- Left Hero Copy -->
+        <div class="lg:col-span-7 text-center lg:text-left">
+          <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 mb-5">
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/85 border border-lavender-soft text-lavender-deep text-xs sm:text-sm font-semibold shadow-2xs">
+              <span>★ 4.9</span>
+              <span class="text-ink-secondary">•</span>
+              <span>210 avis clients</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/85 border border-sage-soft text-sage-deep text-xs sm:text-sm font-semibold shadow-2xs">
+              <span class="w-2 h-2 rounded-full bg-sage-brand animate-pulse"></span>
+              <span>Ouvert jusqu'à 00:30</span>
+            </span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-5 text-ink-primary">
+            Pizza à Emporter, <span class="text-slatecool-brand">Tacos</span>, Burgers &amp; Snacks à Kénitra
+          </h1>
+
+          <p class="text-ink-secondary text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+            Préparés à la commande au cœur de <strong class="text-ink-primary font-semibold">Maghreb Arabi (Bloc D, Résidence Ismaïl)</strong>.
+            Service rapide à emporter et en livraison, avec une ambiance apaisante, un accueil chaleureux et une hygiène saluée par nos clients.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4">
+            <a
+              href="#menu"
+              class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-sage-brand hover:bg-sage-deep text-white font-bold text-sm sm:text-base shadow-md shadow-sage-brand/20 transition text-center"
+            >
+              Découvrir la Carte &amp; Commander
+            </a>
+            <a
+              href="#galerie-visuelle"
+              class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-slatecool-bg hover:bg-slatecool-soft border border-slatecool-soft text-slatecool-deep font-bold text-sm sm:text-base transition text-center"
+            >
+              Voir la Galerie Visuelle
+            </a>
+            <a
+              href="tel:+212631099792"
+              class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-white/80 hover:bg-white border border-lavender-soft text-lavender-deep font-semibold text-sm sm:text-base transition flex items-center justify-center gap-2"
+            >
+              <svg class="w-4 h-4 text-lavender-brand" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+              </svg>
+              <span>06 31 09 97 92</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right 3D Quick Info / Featured Visual Card -->
+        <div class="lg:col-span-5">
+          <div class="card-3d bg-white/90 backdrop-blur-md border border-slatecool-soft rounded-3xl p-6 sm:p-7 shadow-xl shadow-slatecool-brand/10">
+            <div class="flex items-center justify-between border-b border-sage-bg pb-4 mb-5">
+              <div>
+                <p class="text-xs uppercase tracking-wider text-slatecool-brand font-bold">Informations Rapides</p>
+                <h2 class="text-xl font-bold text-ink-primary mt-0.5">Fresh Pizz' Kénitra</h2>
+              </div>
+              <div class="text-right">
+                <span class="inline-block px-3 py-1 rounded-xl bg-lavender-bg border border-lavender-soft text-lavender-deep font-extrabold text-sm">4.9 ★</span>
+                <p class="text-xs text-ink-secondary mt-1">1–100 DH / pers.</p>
+              </div>
+            </div>
+
+            <!-- Floating 3D Food Trio Strip -->
+            <div class="grid grid-cols-3 gap-2.5 mb-5">
+              <div class="bg-sage-bg/80 border border-sage-soft rounded-2xl p-2.5 flex flex-col items-center text-center float-slow">
+                <span class="text-2xl mb-1" aria-hidden="true">🍕</span>
+                <span class="text-[11px] font-bold text-sage-deep">Pizzas S/L</span>
+              </div>
+              <div class="bg-slatecool-bg/80 border border-slatecool-soft rounded-2xl p-2.5 flex flex-col items-center text-center float-slow" style="animation-delay: 0.9s;">
+                <span class="text-2xl mb-1" aria-hidden="true">🌯</span>
+                <span class="text-[11px] font-bold text-slatecool-deep">Tacos &amp; Menu</span>
+              </div>
+              <div class="bg-lavender-bg/80 border border-lavender-soft rounded-2xl p-2.5 flex flex-col items-center text-center float-slow" style="animation-delay: 1.8s;">
+                <span class="text-2xl mb-1" aria-hidden="true">🍔</span>
+                <span class="text-[11px] font-bold text-lavender-deep">Burgers</span>
+              </div>
+            </div>
+
+            <ul class="space-y-3 text-sm text-ink-secondary">
+              <li class="flex items-start gap-3">
+                <span class="mt-0.5 w-6 h-6 rounded-lg bg-sage-soft text-sage-deep flex items-center justify-center shrink-0 font-bold">✓</span>
+                <span><strong class="text-ink-primary">À emporter &amp; Livraison :</strong> Commande express par téléphone, WhatsApp ou Glovo.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-0.5 w-6 h-6 rounded-lg bg-slatecool-soft text-slatecool-deep flex items-center justify-center shrink-0 font-bold">✓</span>
+                <span><strong class="text-ink-primary">Carte complète :</strong> Pizzas Small/Large, Tacos, Burgers, Sandwichs &amp; Suppléments.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-0.5 w-6 h-6 rounded-lg bg-lavender-soft text-lavender-deep flex items-center justify-center shrink-0 font-bold">✓</span>
+                <span><strong class="text-ink-primary">Adresse :</strong> 76 Maghreb Arabi, Bloc D Résidence Ismaïl, 14000 Kénitra.</span>
+              </li>
+            </ul>
+
+            <div class="mt-6 pt-4 border-t border-sage-bg flex items-center justify-between text-xs text-ink-secondary">
+              <span>Fermeture : 00:30</span>
+              <a href="#qr-menu" class="text-slatecool-brand hover:text-slatecool-deep font-semibold underline underline-offset-4">
+                Scanner le QR Menu →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content: Menu + Interactive Order Basket -->
+  <main id="menu" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+    <!-- Section Header -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+      <div>
+        <span class="text-sage-brand font-bold text-xs sm:text-sm uppercase tracking-wider">Carte Interactive</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-ink-primary mt-1">Nos Spécialités à Commander</h2>
+        <p class="text-ink-secondary text-sm sm:text-base mt-1.5 max-w-2xl">
+          Choisissez le format <strong class="text-ink-primary">Small</strong> ou <strong class="text-ink-primary">Large</strong> sur les pizzas, ajoutez vos articles au panier puis envoyez votre commande WhatsApp au <strong class="text-ink-primary">06 31 09 97 92</strong>.
+        </p>
+      </div>
+      <div class="text-xs sm:text-sm text-ink-secondary bg-white border border-slatecool-soft rounded-2xl px-4 py-2.5 shadow-2xs">
+        💡 <span class="font-medium text-ink-primary">Note :</span> Prix issus des cartes fournies (à confirmer avec le gérant).
+      </div>
+    </div>
+
+    <!-- Category Filter Tabs -->
+    <div id="categoryTabs" class="flex flex-wrap items-center gap-2 sm:gap-3 mb-8" role="tablist" aria-label="Catégories du menu">
+      <button
+        type="button"
+        role="tab"
+        aria-selected="true"
+        data-category="all"
+        class="category-tab active px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-sage-brand text-white shadow-sm transition cursor-pointer"
+      >
+        Tout
+      </button>
+      <button
+        type="button"
+        role="tab"
+        aria-selected="false"
+        data-category="pizzas"
+        class="category-tab px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-ink-secondary hover:bg-sage-soft/50 border border-sage-soft transition cursor-pointer"
+      >
+        Pizzas
+      </button>
+      <button
+        type="button"
+        role="tab"
+        aria-selected="false"
+        data-category="hamburgers"
+        class="category-tab px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-ink-secondary hover:bg-slatecool-soft/50 border border-slatecool-soft transition cursor-pointer"
+      >
+        Hamburgers
+      </button>
+      <button
+        type="button"
+        role="tab"
+        aria-selected="false"
+        data-category="tacos"
+        class="category-tab px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-ink-secondary hover:bg-lavender-soft/60 border border-lavender-soft transition cursor-pointer"
+      >
+        Tacos
+      </button>
+      <button
+        type="button"
+        role="tab"
+        aria-selected="false"
+        data-category="sandwichs-extras"
+        class="category-tab px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-ink-secondary hover:bg-sage-soft/50 border border-sage-soft transition cursor-pointer"
+      >
+        Sandwichs &amp; Extras
+      </button>
+    </div>
+
+    <!-- Menu Rules & Supplements Banner -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+      <div class="bg-white rounded-2xl border border-sage-soft p-4 shadow-2xs">
+        <p class="text-xs font-extrabold uppercase tracking-wider text-sage-deep mb-1">Pizzas — Pâte Fraîche Maison &amp; Produits Frais</p>
+        <p class="text-xs sm:text-sm text-ink-secondary leading-relaxed">
+          Formats <strong>Small / Large</strong> • <strong>+1 DH</strong> pizza à emporter • Base crème : Small +10 DH / Large +15 DH (ou +5 DH selon carte) • Supplément viande : Small +15 DH / Large +20 DH (ou +15 DH selon carte).
+        </p>
+      </div>
+      <div class="bg-white rounded-2xl border border-slatecool-soft p-4 shadow-2xs">
+        <p class="text-xs font-extrabold uppercase tracking-wider text-slatecool-deep mb-1">Tacos, Hamburgers &amp; Suppléments</p>
+        <p class="text-xs sm:text-sm text-ink-secondary leading-relaxed">
+          Tacos : <strong>Menu +10 DH</strong> • Frite <strong>6 DH</strong> • 6 Nuggets <strong>30 DH</strong> • Gratinage <strong>+5 DH</strong> • Suppléments <strong>+7 DH</strong> (Œuf, Dinde fumée, Pepperoni, Rosti, Chèvre, Emmental, Mozzarella, Boursin, Cheddar, Sauce fromagère maison) • Boisson <strong>5 DH</strong>.
+        </p>
+      </div>
+    </div>
+
+    <!-- Two-Column Layout on Desktop: Menu Grid (8 cols) + Order Basket Builder (4 cols) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start scene-3d">
+      <!-- Menu Items Grid -->
+      <div class="lg:col-span-8">
+        <div id="menuGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <!-- Populated dynamically via JavaScript from MENU_ITEMS -->
+        </div>
+      </div>
+
+      <!-- Sticky Order Basket / WhatsApp Order Builder -->
+      <aside id="panier" class="lg:col-span-4 lg:sticky lg:top-20 bg-white rounded-3xl border border-lavender-soft shadow-lg shadow-lavender-brand/10 p-5 sm:p-6">
+        <div class="flex items-center justify-between border-b border-sage-bg pb-4 mb-4">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-lavender-bg border border-lavender-soft text-lavender-deep flex items-center justify-center font-extrabold">
+              🛒
+            </div>
+            <div>
+              <h3 class="font-extrabold text-base sm:text-lg text-ink-primary">Votre Commande</h3>
+              <p class="text-xs text-ink-secondary">Envoi direct vers Fresh Pizz'</p>
+            </div>
+          </div>
+          <button
+            id="clearBasketBtn"
+            type="button"
+            class="text-xs font-semibold text-ink-secondary hover:text-slatecool-brand transition cursor-pointer hidden"
+          >
+            Vider
+          </button>
+        </div>
+
+        <!-- Basket Items List -->
+        <div id="basketItemsContainer" class="space-y-3 max-h-72 overflow-y-auto pr-1 mb-5">
+          <div id="emptyBasketState" class="text-center py-8 px-4 rounded-2xl bg-sage-bg border border-dashed border-sage-soft">
+            <p class="text-sm font-semibold text-ink-primary">Votre panier est vide</p>
+            <p class="text-xs text-ink-secondary mt-1">Cliquez sur « + Ajouter » sur un plat pour préparer votre commande WhatsApp.</p>
+          </div>
+        </div>
+
+        <!-- Mode de réception & Notes -->
+        <div class="space-y-3.5 border-t border-sage-bg pt-4 mb-5">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-ink-secondary mb-2">Mode de réception</label>
+            <div class="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                data-mode="À emporter"
+                class="order-mode-btn active py-2 px-3 rounded-xl text-xs font-bold border border-sage-brand bg-sage-brand text-white transition cursor-pointer"
+              >
+                À emporter
+              </button>
+              <button
+                type="button"
+                data-mode="Livraison"
+                class="order-mode-btn py-2 px-3 rounded-xl text-xs font-bold border border-slatecool-soft bg-slatecool-bg text-slatecool-deep hover:bg-slatecool-soft transition cursor-pointer"
+              >
+                Livraison
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label for="customerNameInput" class="block text-xs font-semibold text-ink-secondary mb-1">Votre prénom / quartier (optionnel)</label>
+            <input
+              id="customerNameInput"
+              type="text"
+              placeholder="Ex. : Youssef — Maghreb Arabi"
+              class="w-full px-3.5 py-2 rounded-xl border border-slatecool-soft bg-slatecool-bg/40 text-sm text-ink-primary focus:outline-none focus:ring-2 focus:ring-slatecool-brand/30 focus:border-slatecool-brand"
+            />
+          </div>
+
+          <div>
+            <label for="orderNoteInput" class="block text-xs font-semibold text-ink-secondary mb-1">Remarque (sauces, piquant, etc.)</label>
+            <input
+              id="orderNoteInput"
+              type="text"
+              placeholder="Ex. : Bien cuite, sauce algérienne"
+              class="w-full px-3.5 py-2 rounded-xl border border-slatecool-soft bg-slatecool-bg/40 text-sm text-ink-primary focus:outline-none focus:ring-2 focus:ring-slatecool-brand/30 focus:border-slatecool-brand"
+            />
+          </div>
+        </div>
+
+        <!-- Subtotal & WhatsApp CTA -->
+        <div class="bg-sage-bg rounded-2xl p-4 mb-4 border border-sage-soft">
+          <div class="flex items-center justify-between text-sm text-ink-secondary mb-1">
+            <span>Articles sélectionnés</span>
+            <span id="basketCountText" class="font-bold text-ink-primary">0</span>
+          </div>
+          <div class="flex items-center justify-between text-base font-extrabold text-ink-primary">
+            <span>Total estimé</span>
+            <span id="basketTotalText" class="text-sage-deep text-lg">0 DH</span>
+          </div>
+        </div>
+
+        <button
+          id="sendWhatsappBtn"
+          type="button"
+          class="w-full py-3.5 px-4 rounded-xl bg-sage-brand hover:bg-sage-deep text-white font-bold text-sm shadow-md shadow-sage-brand/20 flex items-center justify-center gap-2 transition cursor-pointer"
+        >
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.75.453 3.453 1.313 4.953L2 22l5.219-1.375c1.453.797 3.094 1.219 4.812 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-1.984 1.422-.516.078-1.188.109-1.922-.125-.438-.141-1-.328-1.734-.641-3.063-1.328-5.063-4.438-5.219-4.641-.156-.203-1.25-1.656-1.25-3.156s.797-2.25 1.078-2.563c.281-.313.625-.391.828-.391s.406.016.594.016c.188 0 .453-.078.703.531.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.328-.313.516-.156.188-.328.422-.469.563-.156.156-.328.328-.141.641.188.313.844 1.391 1.813 2.25 1.25 1.109 2.297 1.453 2.609 1.609.313.156.5.125.688-.078.188-.203.781-.906.984-1.219.203-.313.422-.266.703-.156.281.109 1.797.844 2.109 1 .313.156.516.234.594.359.078.141.078.797-.172 1.5z" />
+          </svg>
+          <span>Commander sur WhatsApp</span>
+        </button>
+
+        <!-- Message Preview Box -->
+        <div class="mt-4">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-ink-secondary">Aperçu du message</span>
+            <button
+              id="copyMessageBtn"
+              type="button"
+              class="text-[11px] font-bold text-slatecool-brand hover:underline cursor-pointer"
+            >
+              Copier le texte
+            </button>
+          </div>
+          <pre id="whatsappPreviewText" class="bg-slatecool-bg text-ink-primary border border-slatecool-soft text-xs rounded-2xl p-3.5 whitespace-pre-wrap font-sans leading-relaxed max-h-40 overflow-y-auto">Bonjour Fresh Pizz' (Kénitra), je souhaite commander (À emporter)...</pre>
+        </div>
+
+        <!-- Inline Feedback Banner (replaces alert/confirm) -->
+        <div id="basketFeedback" class="hidden mt-3 text-xs font-semibold px-3.5 py-2.5 rounded-xl border"></div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Dedicated Visual Food Gallery & Menu Reference Section -->
+  <section id="galerie-visuelle" class="bg-slatecool-bg/70 border-t border-slatecool-soft py-14 sm:py-16 scene-3d">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-lavender-bg border border-lavender-soft text-lavender-deep text-xs font-bold uppercase tracking-wider mb-2">
+            Aperçu Visuel des Plats &amp; Cartes
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-ink-primary">Galerie Photos &amp; Cartes Menu</h2>
+          <p class="text-ink-secondary text-sm sm:text-base mt-1.5 max-w-2xl">
+            Retrouvez ici les visuels détaillés de vos plats (pizzas, tacos grillés, burgers, snacks) et cartes menu. Vous pouvez aussi importer vos propres fichiers image directement depuis votre appareil pour les tester dans la page.
+          </p>
+        </div>
+
+        <label class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-lavender-bg border border-lavender-soft text-lavender-deep text-xs sm:text-sm font-bold shadow-2xs transition cursor-pointer self-start lg:self-auto">
+          <svg class="w-4 h-4 text-lavender-brand" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+          </svg>
+          <span>Importer vos photos locales</span>
+          <input id="localPhotoUploadInput" type="file" accept="image/*" multiple class="hidden" />
+        </label>
+      </div>
+
+      <!-- Custom Uploaded Photos Strip (shown when user picks files) -->
+      <div id="customPhotosContainer" class="hidden mb-10 bg-white rounded-3xl border border-lavender-soft p-5 shadow-2xs">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-sm font-extrabold text-lavender-deep">Vos photos chargées localement</h3>
+          <button id="clearCustomPhotosBtn" type="button" class="text-xs font-semibold text-ink-secondary hover:text-slatecool-brand cursor-pointer">
+            Effacer les imports
+          </button>
+        </div>
+        <div id="customPhotosGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4"></div>
+      </div>
+
+      <!-- Stylized Food Visual Cards (representing the 9 food photos) -->
+      <div id="foodGalleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
+        <!-- Populated via JavaScript -->
+      </div>
+
+      <!-- Menu Cards & Ethics Summary Cards (representing the 6 menu/commitment images) -->
+      <div class="bg-white rounded-3xl border border-sage-soft p-6 sm:p-7 shadow-2xs">
+        <h3 class="text-lg sm:text-xl font-extrabold text-ink-primary mb-4">Récapitulatif des Cartes Menu &amp; Fiche Éthique</h3>
+        <div id="menuSheetsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Populated via JavaScript -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QR Menu Showcase & Modal Trigger Section -->
+  <section id="qr-menu" class="bg-white border-y border-sage-soft py-14 sm:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7">
+          <span class="inline-block px-3 py-1 rounded-full bg-lavender-bg border border-lavender-soft text-lavender-deep text-xs font-bold uppercase tracking-wider mb-3">
+            Expérience Mobile Instantanée
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-ink-primary mb-4">
+            QR Menu Numérique pour Comptoir &amp; Commandes Rapides
+          </h2>
+          <p class="text-ink-secondary text-sm sm:text-base leading-relaxed mb-6">
+            Idéal pour présenter la carte aux clients sur mobile sans impression lourde : mise à jour rapide des spécialités (Pizzas Small/Large, Tacos, Burgers, Sandwichs), accès direct au numéro <strong class="text-ink-primary">06 31 09 97 92</strong> et préparation de commande en quelques clics.
+          </p>
+
+          <div class="flex flex-wrap gap-3">
+            <button
+              id="openQrModalBtnSection"
+              type="button"
+              class="px-5 py-3 rounded-xl bg-slatecool-brand hover:bg-slatecool-deep text-white font-bold text-sm transition flex items-center gap-2 cursor-pointer"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+              </svg>
+              <span>Agrandir le QR Menu en Fenêtre</span>
+            </button>
+            <a
+              href="#menu"
+              class="px-5 py-3 rounded-xl bg-sage-bg hover:bg-sage-soft border border-sage-soft text-sage-deep font-bold text-sm transition"
+            >
+              Tester la Carte Interactive
+            </a>
+          </div>
+        </div>
+
+        <!-- QR Code Card Preview -->
+        <div class="lg:col-span-5 flex justify-center scene-3d">
+          <div class="card-3d bg-sage-bg border border-sage-soft rounded-3xl p-6 sm:p-8 shadow-md max-w-xs w-full text-center">
+            <p class="text-xs font-extrabold uppercase tracking-widest text-sage-deep mb-1">Scanner pour voir la carte</p>
+            <h3 class="font-extrabold text-lg text-ink-primary mb-4">Fresh Pizz' • Kénitra</h3>
+
+            <!-- Clean Geometric SVG QR Matrix -->
+            <div class="bg-white p-4 rounded-2xl border border-sage-soft inline-flex items-center justify-center shadow-inner mb-4">
+              <svg class="w-40 h-40 text-ink-primary" viewBox="0 0 29 29" fill="currentColor" aria-label="QR Code Menu Fresh Pizz' Kénitra">
+                <path d="M1 1h7v7H1V1zm1 1v5h5V2H2zm1.5 1.5h2v2h-2v-2z" />
+                <path d="M21 1h7v7h-7V1zm1 1v5h5V2h-5zm1.5 1.5h2v2h-2v-2z" />
+                <path d="M1 21h7v7H1v-7zm1 1v5h5v-5H2zm1.5 1.5h2v2h-2v-2z" />
+                <rect x="10" y="2" width="1" height="1" />
+                <rect x="12" y="1" width="2" height="1" />
+                <rect x="15" y="3" width="1" height="2" />
+                <rect x="17" y="1" width="2" height="1" />
+                <rect x="10" y="5" width="2" height="1" />
+                <rect x="13" y="6" width="1" height="2" />
+                <rect x="16" y="7" width="3" height="1" />
+                <rect x="2" y="10" width="1" height="2" />
+                <rect x="4" y="11" width="2" height="1" />
+                <rect x="7" y="10" width="1" height="3" />
+                <rect x="10" y="10" width="2" height="2" />
+                <rect x="13" y="11" width="3" height="1" />
+                <rect x="17" y="10" width="2" height="2" />
+                <rect x="20" y="11" width="2" height="1" />
+                <rect x="24" y="10" width="3" height="1" />
+                <rect x="26" y="12" width="1" height="2" />
+                <rect x="1" y="14" width="2" height="1" />
+                <rect x="5" y="14" width="1" height="3" />
+                <rect x="8" y="15" width="2" height="1" />
+                <rect x="11" y="14" width="1" height="3" />
+                <rect x="14" y="14" width="2" height="2" />
+                <rect x="18" y="14" width="1" height="3" />
+                <rect x="21" y="15" width="3" height="1" />
+                <rect x="25" y="16" width="2" height="2" />
+                <rect x="10" y="18" width="3" height="1" />
+                <rect x="15" y="18" width="2" height="2" />
+                <rect x="19" y="19" width="2" height="1" />
+                <rect x="23" y="19" width="1" height="3" />
+                <rect x="10" y="21" width="1" height="3" />
+                <rect x="12" y="22" width="2" height="1" />
+                <rect x="16" y="22" width="1" height="3" />
+                <rect x="18" y="24" width="3" height="1" />
+                <rect x="22" y="24" width="2" height="2" />
+                <rect x="26" y="22" width="2" height="2" />
+                <rect x="10" y="26" width="2" height="2" />
+                <rect x="14" y="26" width="3" height="1" />
+                <rect x="19" y="26" width="2" height="2" />
+                <rect x="25" y="26" width="3" height="2" />
+              </svg>
+            </div>
+
+            <p class="text-xs text-ink-secondary font-medium">Ouvert jusqu'à 00:30 • À emporter &amp; Livraison</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Values & Engagement Section (Halal, Honesty, No Cheating, Respect) -->
+  <section id="engagements" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-16">
+    <div class="bg-white rounded-3xl border border-sage-soft p-6 sm:p-8 shadow-2xs">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-sage-bg pb-5 mb-6">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-sage-bg border border-sage-soft text-sage-deep text-xs font-extrabold uppercase tracking-wider mb-1.5">
+            Nos Valeurs &amp; Éthique
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-ink-primary">Notre Engagement au Quotidien</h2>
+          <p class="text-ink-secondary text-sm mt-1">
+            Nous travaillons dans cet établissement selon des principes clairs de transparence, de sincérité et de respect envers chaque client.
+          </p>
+        </div>
+        <span class="self-start md:self-center px-3.5 py-2 rounded-2xl bg-lavender-bg border border-lavender-soft text-xs font-bold text-lavender-deep">
+          Pâte fraîche maison • Produits frais
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 scene-3d">
+        <div class="card-3d rounded-2xl bg-sage-bg border border-sage-soft p-4 flex items-start gap-3">
+          <div class="w-10 h-10 rounded-xl bg-sage-brand text-white flex items-center justify-center shrink-0 font-extrabold text-sm">
+            ✓
+          </div>
+          <div>
+            <h3 class="font-extrabold text-sm text-ink-primary">Nourriture Halal</h3>
+            <p class="text-xs text-ink-secondary mt-1 leading-relaxed">Viandes et ingrédients sélectionnés dans le strict respect des règles Halal.</p>
+          </div>
+        </div>
+
+        <div class="card-3d rounded-2xl bg-slatecool-bg border border-slatecool-soft p-4 flex items-start gap-3">
+          <div class="w-10 h-10 rounded-xl bg-slatecool-brand text-white flex items-center justify-center shrink-0 font-extrabold text-sm">
+            ★
+          </div>
+          <div>
+            <h3 class="font-extrabold text-sm text-ink-primary">Honnêteté (Sidq &amp; Amana)</h3>
+            <p class="text-xs text-ink-secondary mt-1 leading-relaxed">Transparence sur les portions, les prix et la fraîcheur des préparations.</p>
+          </div>
+        </div>
+
+        <div class="card-3d rounded-2xl bg-lavender-bg border border-lavender-soft p-4 flex items-start gap-3">
+          <div class="w-10 h-10 rounded-xl bg-lavender-brand text-white flex items-center justify-center shrink-0 font-extrabold text-sm">
+            ◆
+          </div>
+          <div>
+            <h3 class="font-extrabold text-sm text-ink-primary">Zéro Triche ni Tromperie</h3>
+            <p class="text-xs text-ink-secondary mt-1 leading-relaxed">Pas de compromis ni de tromperie sur la qualité ou la composition des plats.</p>
+          </div>
+        </div>
+
+        <div class="card-3d rounded-2xl bg-sage-bg border border-sage-soft p-4 flex items-start gap-3">
+          <div class="w-10 h-10 rounded-xl bg-sage-deep text-white flex items-center justify-center shrink-0 font-extrabold text-sm">
+            ♥
+          </div>
+          <div>
+            <h3 class="font-extrabold text-sm text-ink-primary">Respect des Clients</h3>
+            <p class="text-xs text-ink-secondary mt-1 leading-relaxed">Accueil courtois, écoute attentive et service soigné jusqu'à 00:30.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Customer Reviews Section (4.9 Rating from 210 Reviews) -->
+  <section id="avis" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 scene-3d">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+      <div>
+        <span class="text-slatecool-brand font-bold text-xs sm:text-sm uppercase tracking-wider">Réputation Locale</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-ink-primary mt-1">Ce que disent les clients à Kénitra</h2>
+      </div>
+      <div class="inline-flex items-center gap-3 bg-white border border-lavender-soft rounded-2xl px-4 py-3 shadow-2xs">
+        <span class="text-2xl font-extrabold text-ink-primary">4.9</span>
+        <div>
+          <div class="text-lavender-brand text-sm tracking-tight" aria-label="4.9 étoiles sur 5">★★★★★</div>
+          <p class="text-xs text-ink-secondary font-medium">Basé sur 210 avis</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <article class="card-3d bg-white rounded-3xl border border-sage-soft p-6 shadow-2xs flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-sage-brand text-sm">★★★★★</span>
+            <span class="text-xs font-semibold text-ink-secondary">Avis client</span>
+          </div>
+          <p class="text-ink-secondary text-sm leading-relaxed">
+            « L'un des meilleurs tacos que j'ai mangés : établissement très propre, attentif aux clients, savoureux et une équipe accueillante et professionnelle. »
+          </p>
+        </div>
+        <div class="mt-4 pt-3 border-t border-sage-bg text-xs font-bold text-ink-primary">
+          Ayyub S. • Kénitra
+        </div>
+      </article>
+
+      <article class="card-3d bg-white rounded-3xl border border-slatecool-soft p-6 shadow-2xs flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-slatecool-brand text-sm">★★★★★</span>
+            <span class="text-xs font-semibold text-ink-secondary">Avis client</span>
+          </div>
+          <p class="text-ink-secondary text-sm leading-relaxed">
+            « Accueil chaleureux, cuisine préparée avec soin : pizza poulet, taco et burger servis très rapidement et vraiment délicieux. »
+          </p>
+        </div>
+        <div class="mt-4 pt-3 border-t border-slatecool-bg text-xs font-bold text-ink-primary">
+          Gijs W. • Visiteur
+        </div>
+      </article>
+
+      <article class="card-3d bg-white rounded-3xl border border-lavender-soft p-6 shadow-2xs flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-lavender-brand text-sm">★★★★★</span>
+            <span class="text-xs font-semibold text-ink-secondary">Avis client</span>
+          </div>
+          <p class="text-ink-secondary text-sm leading-relaxed">
+            « Très bon rapport qualité-prix, ambiance conviviale et service rapide jusqu'à tard en soirée pour les pizzas et snacks. »
+          </p>
+        </div>
+        <div class="mt-4 pt-3 border-t border-lavender-bg text-xs font-bold text-ink-primary">
+          Client régulier • Maghreb Arabi
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Address, Hours & Contact Footer -->
+  <footer id="contact" class="bg-slatecool-bg border-t border-slatecool-soft text-ink-primary pt-14 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-12 border-b border-slatecool-soft">
+        <!-- Address & Plus Code -->
+        <div>
+          <h3 class="text-lg font-extrabold text-ink-primary mb-3">Adresse</h3>
+          <p class="text-ink-secondary text-sm leading-relaxed mb-2">
+            76 Maghreb Arabi, Bloc D Résidence Ismaïl<br />
+            14000 Kénitra, Maroc
+          </p>
+          <p class="text-xs text-slatecool-deep font-semibold">Plus Code : 794P+CV Kénitra</p>
+        </div>
+
+        <!-- Hours & Services -->
+        <div>
+          <h3 class="text-lg font-extrabold text-ink-primary mb-3">Horaires &amp; Services</h3>
+          <p class="text-ink-secondary text-sm leading-relaxed mb-2">
+            Ouvert tous les jours • <strong class="text-sage-deep">Ferme à 00:30</strong>
+          </p>
+          <p class="text-ink-secondary text-sm leading-relaxed">
+            À emporter • Livraison (Téléphone, WhatsApp &amp; Glovo)
+          </p>
+        </div>
+
+        <!-- Phone & Quick Actions -->
+        <div>
+          <h3 class="text-lg font-extrabold text-ink-primary mb-3">Contact Direct</h3>
+          <p class="text-ink-secondary text-sm mb-3">
+            Téléphone / WhatsApp : <a href="tel:+212631099792" class="text-slatecool-brand font-bold hover:underline">06 31 09 97 92</a>
+          </p>
+          <div class="flex flex-wrap gap-2.5">
+            <a
+              href="tel:+212631099792"
+              class="px-4 py-2 rounded-xl bg-white hover:bg-lavender-bg border border-lavender-soft text-xs font-bold text-lavender-deep transition"
+            >
+              Appeler maintenant
+            </a>
+            <a
+              href="#menu"
+              class="px-4 py-2 rounded-xl bg-sage-brand hover:bg-sage-deep text-xs font-bold text-white transition"
+            >
+              Commander en ligne
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-7 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-ink-secondary">
+        <p>© <span id="currentYear">2026</span> Fresh Pizz' Kénitra — Prototype interactif de présentation.</p>
+        <p>Fourchette indicative : 1–100 DH par personne • Note 4.9/5 (210 avis)</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- QR Menu Modal -->
+  <div
+    id="qrModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-ink-primary/40 backdrop-blur-xs p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="qrModalTitle"
+  >
+    <div class="bg-white rounded-3xl border border-lavender-soft max-w-sm w-full p-6 sm:p-7 text-center shadow-2xl relative animate-card-in">
+      <button
+        id="closeQrModalBtn"
+        type="button"
+        class="w-9 h-9 rounded-full bg-sage-bg hover:bg-sage-soft text-ink-primary font-bold flex items-center justify-center absolute top-4 right-4 transition cursor-pointer"
+        aria-label="Fermer la fenêtre QR Menu"
+      >
+        ✕
+      </button>
+
+      <span class="inline-block px-3 py-1 rounded-full bg-lavender-bg border border-lavender-soft text-lavender-deep text-xs font-bold mb-2">
+        QR Menu Digital
+      </span>
+      <h3 id="qrModalTitle" class="text-xl font-extrabold text-ink-primary">Fresh Pizz' Kénitra</h3>
+      <p class="text-xs text-ink-secondary mt-1 mb-5">76 Maghreb Arabi, Bloc D Résidence Ismaïl</p>
+
+      <div class="bg-sage-bg p-4 rounded-2xl border border-sage-soft inline-flex items-center justify-center mb-5">
+        <svg class="w-48 h-48 text-ink-primary" viewBox="0 0 29 29" fill="currentColor" aria-label="QR Code agrandi Fresh Pizz'">
+          <path d="M1 1h7v7H1V1zm1 1v5h5V2H2zm1.5 1.5h2v2h-2v-2z" />
+          <path d="M21 1h7v7h-7V1zm1 1v5h5V2h-5zm1.5 1.5h2v2h-2v-2z" />
+          <path d="M1 21h7v7H1v-7zm1 1v5h5v-5H2zm1.5 1.5h2v2h-2v-2z" />
+          <rect x="10" y="2" width="1" height="1" />
+          <rect x="12" y="1" width="2" height="1" />
+          <rect x="15" y="3" width="1" height="2" />
+          <rect x="17" y="1" width="2" height="1" />
+          <rect x="10" y="5" width="2" height="1" />
+          <rect x="13" y="6" width="1" height="2" />
+          <rect x="16" y="7" width="3" height="1" />
+          <rect x="2" y="10" width="1" height="2" />
+          <rect x="4" y="11" width="2" height="1" />
+          <rect x="7" y="10" width="1" height="3" />
+          <rect x="10" y="10" width="2" height="2" />
+          <rect x="13" y="11" width="3" height="1" />
+          <rect x="17" y="10" width="2" height="2" />
+          <rect x="20" y="11" width="2" height="1" />
+          <rect x="24" y="10" width="3" height="1" />
+          <rect x="26" y="12" width="1" height="2" />
+          <rect x="1" y="14" width="2" height="1" />
+          <rect x="5" y="14" width="1" height="3" />
+          <rect x="8" y="15" width="2" height="1" />
+          <rect x="11" y="14" width="1" height="3" />
+          <rect x="14" y="14" width="2" height="2" />
+          <rect x="18" y="14" width="1" height="3" />
+          <rect x="21" y="15" width="3" height="1" />
+          <rect x="25" y="16" width="2" height="2" />
+          <rect x="10" y="18" width="3" height="1" />
+          <rect x="15" y="18" width="2" height="2" />
+          <rect x="19" y="19" width="2" height="1" />
+          <rect x="23" y="19" width="1" height="3" />
+          <rect x="10" y="21" width="1" height="3" />
+          <rect x="12" y="22" width="2" height="1" />
+          <rect x="16" y="22" width="1" height="3" />
+          <rect x="18" y="24" width="3" height="1" />
+          <rect x="22" y="24" width="2" height="2" />
+          <rect x="26" y="22" width="2" height="2" />
+          <rect x="10" y="26" width="2" height="2" />
+          <rect x="14" y="26" width="3" height="1" />
+          <rect x="19" y="26" width="2" height="2" />
+          <rect x="25" y="26" width="3" height="2" />
+        </svg>
+      </div>
+
+      <p class="text-xs text-ink-secondary mb-4">
+        Tél. : <strong class="text-ink-primary">06 31 09 97 92</strong> • Ouvert jusqu'à 00:30
+      </p>
+
+      <button
+        id="closeQrModalBtnBottom"
+        type="button"
+        class="w-full py-2.5 rounded-xl bg-sage-brand hover:bg-sage-deep text-white text-sm font-bold transition cursor-pointer"
+      >
+        Fermer
+      </button>
+    </div>
+  </div>
+
+  <!-- Application Logic: Menu Data, Small/Large Pizza Toggle, Visual Gallery, Basket State & WhatsApp Builder -->
+  <script>
+    (function () {
+      const WHATSAPP_PHONE = '212631099792';
+
+      // Rich stylized SVG illustrations representing each uploaded food photo
+      function getFoodArtwork(artKey) {
+        const artworks = {
+          pizzaClassicBasilic: `
+            <svg class="w-full h-36" viewBox="0 0 240 130" fill="none" aria-hidden="true">
+              <rect width="240" height="130" rx="18" fill="#eef5f2"/>
+              <circle cx="120" cy="65" r="50" fill="#d9a05b" stroke="#3f7a68" stroke-width="2.5"/>
+              <circle cx="120" cy="65" r="41" fill="#f7d57e"/>
+              <line x1="120" y1="24" x2="120" y2="106" stroke="#c06c2b" stroke-width="1.5"/>
+              <line x1="79" y1="65" x2="161" y2="65" stroke="#c06c2b" stroke-width="1.5"/>
+              <line x1="91" y1="36" x2="149" y2="94" stroke="#c06c2b" stroke-width="1.5"/>
+              <line x1="149" y1="36" x2="91" y2="94" stroke="#c06c2b" stroke-width="1.5"/>
+              <ellipse cx="120" cy="65" rx="7" ry="4" fill="#3f7a68"/>
+              <ellipse cx="114" cy="61" rx="5" ry="3" transform="rotate(-25 114 61)" fill="#4d947e"/>
+              <ellipse cx="126" cy="61" rx="5" ry="3" transform="rotate(25 126 61)" fill="#4d947e"/>
+            </svg>
+          `,
+          tacosPanierFrites: `
+            <svg class="w-full h-36" viewBox="0 0 240 130" fill="none" aria-hidden="true">
+              <rect width="240" height="130" rx="18" fill="#edf3f8"/>
+              <polygon points="35,95 88,32 135,58 82,112" fill="#f2d49b" stroke="#3b6998" stroke-width="2"/>
+              <path d="M58 68L108 82M48 82L98 96" stroke="#8c5828" stroke-width="2" stroke-linecap="round"/>
+              <rect x="140" y="42" width="58" height="56" rx="8" fill="#ffffff" stroke="#3b6998" stroke-width="2"/>
+              <path d="M148 42L144 22M156 42L154 18M166 42L168 20M176 42L180 19M186 42L192 24" stroke="#eab308" stroke-width="5" stroke-linecap="round"/>
+            </svg>
+          `,
+          pizzaPoivronsOlives: `
+            <svg class="w-full h-36" viewBox="0 0 240 130" fill="none" aria-hidden="true">
+              <rect width="240" height="130" rx="18" fill="#f3f1fa"/>
+              <circle cx="120" cy="65" r="50" fill="#e2a866" stroke="#645a9e" stroke-width="2.5"/>
+              <circle cx="120" cy="65" r="41" fill="#fde68a"/>
+              <circle cx="102" cy="50" r="5" fill="#1e293b"/>
+              <circle cx="138" cy="54" r="5" fill="#1e293b"/>
+              <circle cx="124" cy="82" r="5" fill="#1e293b"/>
+              <path d="M95 72C102 64 114 66 116 76" stroke="#3f7a68" stroke-width="3" stroke-linecap="round"/>
+              <path d="M132 42C142 40 148 48 144 58" stroke="#c0566b" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          `,
+          burgerCheddarBois: `
+            <svg class="w-full h-36" viewBox="0 0 240 130" fill="none" aria-hidden="true">
+              <rect width="240" height="130" rx="18" fill="#eef5f2"/>
+              <rect x="48" y="100" width="144" height="12" rx="6" fill="#d5e4f0" stroke="#3b6998" stroke-width="1.5"/>
+              <path d="M68 56C68 34 90 24 120 24C150 24 172 34 172 56H68Z" fill="#e59a45" stroke="#78350f" stroke-width="2"/>
+              <path d="M64 62C76 57 88 66 100 61C112 56 124 66 136 61C148 56 160 66 176 60" stroke="#3f7a68" stroke-width="4" stroke-linecap="round"/>
+              <rect x="70" y="68" width="100" height="12" rx="5" fill="#6b3e26"/>
+              <polygon points="74,80 166,80 156,90 84,90" fill="#facc15"/>
+              <path d="M68 92H172C172 98 164 100 120 100C76 100 68 98 68 92Z" fill="#e59a45" stroke="#78350f" stroke-width="2"/>
+            </svg>
+          `,
+          burgerPaneFritesCitron: `
+            <svg class="w-full h-36" viewBox="0 0 240 130" fill="none" aria-hidden="true">
+              <rect width="240" height="130" rx="18" fill="#edf3f8"/>
+              <path d="M34 52L56 26L76 52H34Z" fill="#eab308" stroke="#ca8a04" stroke-width="1.5"/>
+              <rect x="166" y="34" width="38" height="54" rx="8" fill="#ffffff" stroke="#3b6998" stroke-width="2"/>
+              <circle cx="185" cy="64" r="10" fill="#fde68a"/>
+              <path d="M74 58C74 40 92 32 118 32C144 32 162 40 162 58H74Z" fill="#f5b056" stroke="#78350f" stroke-width="2"/>
+              <rect x="72" y="62" width="92" height="16" rx="7" fill="#fbbf24" stroke="#b45309" stroke-width="2"/>
+              <path d="M74 82H162C162 92 148 96 118 96C88 96 74 92 74 82Z" fill="#f5b056" stroke="#78350f" stroke-width="2"/>
+            </svg>
+          `,
+          pizzaLivraisonBoite: `
+            <svg class="w-full h-36" viewBox="0 0 240 130" fill="none" aria-hidden="true">
+              <rect width="240" height="130" rx="18" fill="#f3f1fa"/>
+              <rect x="44" y="18" width="152" height="96" rx="14" fill="#ffffff" stroke="#645a9e" stroke-width="2"/>
+              <circle cx="120" cy="66" r="38" fill="#f7d57e" stroke="#d99b52" stroke-width="3"/>
+              <circle cx="120" cy="66" r="6" fill="#3f7a68"/>
+              <path d="M98 52C106 46 116 50 112 60" stroke="#3f7a68" stroke-width="3" stroke-linecap="round"/>
+              <path d="M132 74C140 68 148 76 140 84" stroke="#3f7a68" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          `,
+          tacosAssietteGrille: `
+            <svg class="w-full h-36" viewBox="0 0 240 130" fill="none" aria-hidden="true">
+              <rect width="240" height="130" rx="18" fill="#eef5f2"/>
+              <ellipse cx="120" cy="68" rx="78" ry="44" fill="#ffffff" stroke="#3f7a68" stroke-width="2"/>
+              <path d="M48 54L74 36L86 64L56 76L48 54Z" fill="#facc15"/>
+              <rect x="98" y="34" width="84" height="24" rx="6" fill="#f5deb3" stroke="#78350f" stroke-width="2"/>
+              <path d="M112 34L124 58M136 34L148 58M160 34L172 58" stroke="#78350f" stroke-width="2"/>
+              <rect x="98" y="64" width="84" height="24" rx="6" fill="#f5deb3" stroke="#78350f" stroke-width="2"/>
+              <path d="M112 64L124 88M136 64L148 88M160 64L172 88" stroke="#78350f" stroke-width="2"/>
+            </svg>
+          `,
+          burgerSésameOignons: `
+            <svg class="w-full h-36" viewBox="0 0 240 130" fill="none" aria-hidden="true">
+              <rect width="240" height="130" rx="18" fill="#f3f1fa"/>
+              <path d="M68 52C68 30 90 22 120 22C150 22 172 30 172 52H68Z" fill="#e89b42" stroke="#78350f" stroke-width="2"/>
+              <circle cx="102" cy="36" r="2" fill="#1e293b"/>
+              <circle cx="122" cy="31" r="2" fill="#ffffff"/>
+              <circle cx="142" cy="37" r="2" fill="#1e293b"/>
+              <path d="M74 58H166" stroke="#b57edc" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="96" cy="66" r="6" fill="#3f7a68"/>
+              <circle cx="120" cy="66" r="6" fill="#3f7a68"/>
+              <circle cx="144" cy="66" r="6" fill="#3f7a68"/>
+              <rect x="72" y="74" width="96" height="14" rx="6" fill="#5c3317"/>
+              <path d="M70 92H170C170 100 156 104 120 104C84 104 70 100 70 92Z" fill="#e89b42" stroke="#78350f" stroke-width="2"/>
+            </svg>
+          `,
+          pizzaMargheritaTomate: `
+            <svg class="w-full h-36" viewBox="0 0 240 130" fill="none" aria-hidden="true">
+              <rect width="240" height="130" rx="18" fill="#edf3f8"/>
+              <circle cx="120" cy="65" r="50" fill="#e6a65c" stroke="#3b6998" stroke-width="2.5"/>
+              <circle cx="120" cy="65" r="40" fill="#e56b52"/>
+              <circle cx="104" cy="52" r="9" fill="#fffdf7"/>
+              <circle cx="136" cy="50" r="8" fill="#fffdf7"/>
+              <circle cx="112" cy="78" r="8" fill="#fffdf7"/>
+              <circle cx="138" cy="76" r="9" fill="#fffdf7"/>
+              <ellipse cx="122" cy="64" rx="5" ry="3" fill="#3f7a68"/>
+            </svg>
+          `,
+        };
+        return artworks[artKey] || artworks.pizzaClassicBasilic;
+      }
+
+      // Stylized gallery items representing the 9 uploaded food photos
+      const FOOD_GALLERY_ITEMS = [
+        {
+          id: 'gal-1',
+          refTag: 'Photo Plat 01',
+          title: 'Pizza Mozzarella & Basilic',
+          category: 'Pizzas',
+          artKey: 'pizzaClassicBasilic',
+          caption: 'Croûte dorée, fromage fondu et feuilles de basilic frais au centre.',
+        },
+        {
+          id: 'gal-2',
+          refTag: 'Photo Plat 02',
+          title: 'Tacos Grillé & Frites Croustillantes',
+          category: 'Tacos',
+          artKey: 'tacosPanierFrites',
+          caption: 'Tacos doré au grill accompagné de frites chaudes en panier.',
+        },
+        {
+          id: 'gal-3',
+          refTag: 'Photo Plat 03',
+          title: 'Pizza Garnie Poivrons & Olives',
+          category: 'Pizzas',
+          artKey: 'pizzaPoivronsOlives',
+          caption: 'Garniture généreuse aux poivrons, olives noires et fromage fondant.',
+        },
+        {
+          id: 'gal-4',
+          refTag: 'Photo Plat 04',
+          title: 'Burger Cheddar & Crudités',
+          category: 'Hamburgers',
+          artKey: 'burgerCheddarBois',
+          caption: 'Pain brioché, steak grillé, cheddar fondu, tomate et laitue fraîche.',
+        },
+        {
+          id: 'gal-5',
+          refTag: 'Photo Plat 05',
+          title: 'Burger Pané, Frites & Boisson',
+          category: 'Hamburgers',
+          artKey: 'burgerPaneFritesCitron',
+          caption: 'Formule gourmande avec filet pané doré, frites et boisson fraîche.',
+        },
+        {
+          id: 'gal-6',
+          refTag: 'Photo Plat 06',
+          title: 'Pizza À Emporter / Livraison',
+          category: 'Pizzas',
+          artKey: 'pizzaLivraisonBoite',
+          caption: 'Prête à emporter ou en livraison avec poivrons et garniture chaude.',
+        },
+        {
+          id: 'gal-7',
+          refTag: 'Photo Plat 07',
+          title: 'Assiette Tacos Grillés & Frites',
+          category: 'Tacos',
+          artKey: 'tacosAssietteGrille',
+          caption: 'Double portion grillée avec marquage net et frites dorées.',
+        },
+        {
+          id: 'gal-8',
+          refTag: 'Photo Plat 08',
+          title: 'Burger Sésame, Oignons & Cornichons',
+          category: 'Hamburgers',
+          artKey: 'burgerSésameOignons',
+          caption: 'Pain aux graines de sésame, oignons rouges, cornichons et fromage.',
+        },
+        {
+          id: 'gal-9',
+          refTag: 'Photo Plat 09',
+          title: 'Pizza Sauce Tomate & Mozzarella',
+          category: 'Pizzas',
+          artKey: 'pizzaMargheritaTomate',
+          caption: 'Sauce tomate savoureuse, mozzarella fondante et touches de basilic.',
+        },
+      ];
+
+      // Summary cards representing the 6 menu & ethics sheets
+      const MENU_SHEETS_SUMMARY = [
+        {
+          sheet: 'Carte Pizzas (1/2 & 2/2)',
+          accentClass: 'bg-sage-bg border-sage-soft text-sage-deep',
+          detail: 'Small / Large : Margherita (23/38), Poulet (32/42), Thon (35/45), Kefta (35/45), Mixte (35/45), Pepperoni (35/45), Buffalo (45/55), Boisée Lyonnaise (45/59).',
+        },
+        {
+          sheet: 'Spécialités Pizza (Small)',
+          accentClass: 'bg-slatecool-bg border-slatecool-soft text-slatecool-deep',
+          detail: 'Crevettes (45 DH), Fresh Pizz\' (45 DH), 4 Fromages (49 DH), Chèvre Miel (49 DH), 4 Saisons (49 DH), Raclette (49 DH), Ranch (49 DH).',
+        },
+        {
+          sheet: 'Carte Hamburgers',
+          accentClass: 'bg-lavender-bg border-lavender-soft text-lavender-deep',
+          detail: 'Le Cheeseburger (31 DH), Le Fresh Fish (32 DH), Le Bap\'s (46 DH), Le Pita (43 DH), Le Mixte (45 DH), Le Double Cheeseburger (47 DH), Le Texan (53 DH), Chicken/French/Montagnard.',
+        },
+        {
+          sheet: 'Carte Tacos & Extras',
+          accentClass: 'bg-sage-bg border-sage-soft text-sage-deep',
+          detail: 'Poulet (30 DH), Nugget (32 DH), Kefta (35 DH), Cordon Bleu (35 DH), Mixte, Le Fresh (40 DH), Le Boursin (40 DH), Mixte Deluxe (47 DH), Bazooka Double (56 DH) • Menu +10 DH • Frite 6 DH • 6 Nuggets 30 DH • Gratinage +5 DH • Suppléments +7 DH.',
+        },
+        {
+          sheet: 'Carte Sandwichs',
+          accentClass: 'bg-slatecool-bg border-slatecool-soft text-slatecool-deep',
+          detail: 'Le Chicken (36 DH), L\'Américain (35 DH), Le Mixte (37 DH) • Boisson 5 DH.',
+        },
+        {
+          sheet: 'Engagement Éthique & Halal',
+          accentClass: 'bg-lavender-bg border-lavender-soft text-lavender-deep',
+          detail: 'Nourriture Halal, Honnêteté (Sidq & Amana), Zéro triche ni tromperie, et Respect des clients.',
+        },
+      ];
+
+      // Full menu items with Small/Large support for pizzas
+      const MENU_ITEMS = [
+        // PIZZAS
+        {
+          id: 'pizza-margherita',
+          category: 'pizzas',
+          badge: 'Pizza • Small / Large',
+          name: 'Margherita',
+          priceSmall: 23,
+          priceLarge: 38,
+          hasSizes: true,
+          visual: 'pizza',
+          desc: 'Sauce tomate ou crème, mozzarella, origan. (+1 DH pizza à emporter)',
+        },
+        {
+          id: 'pizza-poulet',
+          category: 'pizzas',
+          badge: 'Pizza • Small / Large',
+          name: 'Poulet',
+          priceSmall: 32,
+          priceLarge: 42,
+          hasSizes: true,
+          visual: 'pizza',
+          desc: 'Sauce tomate ou crème fraîche, mozzarella, émincés de poulet, origan.',
+        },
+        {
+          id: 'pizza-thon',
+          category: 'pizzas',
+          badge: 'Pizza • Small / Large',
+          name: 'Thon',
+          priceSmall: 35,
+          priceLarge: 45,
+          hasSizes: true,
+          visual: 'pizza',
+          desc: 'Sauce tomate ou crème fraîche, thon, mozzarella, origan.',
+        },
+        {
+          id: 'pizza-kefta',
+          category: 'pizzas',
+          badge: 'Pizza • Small / Large',
+          name: 'Kefta',
+          priceSmall: 35,
+          priceLarge: 45,
+          hasSizes: true,
+          visual: 'pizza',
+          desc: 'Sauce tomate ou crème fraîche, mozzarella, viande hachée, origan.',
+        },
+        {
+          id: 'pizza-mixte',
+          category: 'pizzas',
+          badge: 'Pizza • Small / Large',
+          name: 'Mixte',
+          priceSmall: 35,
+          priceLarge: 45,
+          hasSizes: true,
+          visual: 'pizza',
+          desc: 'Sauce tomate ou crème fraîche, mozzarella, viande hachée, émincés de poulet, origan.',
+        },
+        {
+          id: 'pizza-pepperoni',
+          category: 'pizzas',
+          badge: 'Pizza • Small / Large',
+          name: 'Pepperoni',
+          priceSmall: 35,
+          priceLarge: 45,
+          hasSizes: true,
+          visual: 'pizza',
+          desc: 'Sauce tomate, mozzarella, pepperoni, origan.',
+        },
+        {
+          id: 'pizza-buffalo',
+          category: 'pizzas',
+          badge: 'Pizza • Small / Large',
+          name: 'Buffalo',
+          priceSmall: 45,
+          priceLarge: 55,
+          hasSizes: true,
+          visual: 'pizza',
+          desc: 'Sauce tomate, mozzarella, viande hachée, poivrons, oignons, sauce barbecue, origan.',
+        },
+        {
+          id: 'pizza-boisee-lyonnaise',
+          category: 'pizzas',
+          badge: 'Pizza • Small / Large',
+          name: 'La Boisée Lyonnaise',
+          priceSmall: 45,
+          priceLarge: 59,
+          hasSizes: true,
+          visual: 'pizza',
+          desc: 'Crème fraîche, mozzarella, émincés de poulet, sauce fromagère, poivrons, oignons, origan.',
+        },
+        {
+          id: 'pizza-crevettes',
+          category: 'pizzas',
+          badge: 'Pizza • Small',
+          name: 'Crevettes',
+          priceSmall: 45,
+          priceLarge: 45,
+          hasSizes: false,
+          sizeLabel: '45 DH',
+          visual: 'pizza',
+          desc: 'Sauce tomate, mozzarella, crevettes, origan.',
+        },
+        {
+          id: 'pizza-fresh-pizz',
+          category: 'pizzas',
+          badge: 'Signature • Small',
+          name: "Fresh Pizz'",
+          priceSmall: 45,
+          priceLarge: 45,
+          hasSizes: false,
+          sizeLabel: '45 DH',
+          visual: 'pizza',
+          desc: 'Sauce tomate, mozzarella, pomme de terre, émincés de poulet au curry, viande hachée, poivron, origan.',
+        },
+        {
+          id: 'pizza-4-fromages',
+          category: 'pizzas',
+          badge: 'Pizza • Small',
+          name: '4 Fromages',
+          priceSmall: 49,
+          priceLarge: 49,
+          hasSizes: false,
+          sizeLabel: '49 DH',
+          visual: 'pizza',
+          desc: 'Sauce tomate, mozzarella, chèvre, emmental, bleu, origan.',
+        },
+        {
+          id: 'pizza-chevre-miel',
+          category: 'pizzas',
+          badge: 'Pizza • Small',
+          name: 'Chèvre Miel',
+          priceSmall: 49,
+          priceLarge: 49,
+          hasSizes: false,
+          sizeLabel: '49 DH',
+          visual: 'pizza',
+          desc: 'Crème fraîche, mozzarella, chèvre, miel, poivrons, origan.',
+        },
+        {
+          id: 'pizza-4-saisons',
+          category: 'pizzas',
+          badge: 'Pizza • Small',
+          name: '4 Saisons',
+          priceSmall: 49,
+          priceLarge: 49,
+          hasSizes: false,
+          sizeLabel: '49 DH',
+          visual: 'pizza',
+          desc: 'Sauce tomate, mozzarella, viande hachée, émincés de poulet, thon, pepperoni, origan.',
+        },
+        {
+          id: 'pizza-raclette',
+          category: 'pizzas',
+          badge: 'Pizza • Small',
+          name: 'Raclette',
+          priceSmall: 49,
+          priceLarge: 49,
+          hasSizes: false,
+          sizeLabel: '49 DH',
+          visual: 'pizza',
+          desc: 'Crème fraîche, mozzarella, raclette, pepperoni, pomme de terre, origan.',
+        },
+        {
+          id: 'pizza-ranch',
+          category: 'pizzas',
+          badge: 'Pizza • Small',
+          name: 'Ranch',
+          priceSmall: 49,
+          priceLarge: 49,
+          hasSizes: false,
+          sizeLabel: '49 DH',
+          visual: 'pizza',
+          desc: 'Sauce tomate, mozzarella, viande hachée, pomme de terre, émincés de poulet, dinde fumée, sauce ranch, origan.',
+        },
+
+        // HAMBURGERS
+        {
+          id: 'burger-cheeseburger',
+          category: 'hamburgers',
+          badge: 'Hamburger',
+          name: 'Le Cheeseburger',
+          priceSmall: 31,
+          priceLarge: 31,
+          hasSizes: false,
+          sizeLabel: '31 DH',
+          visual: 'burger',
+          desc: 'Steak haché 100g, cheddar, salade, sauce.',
+        },
+        {
+          id: 'burger-fresh-fish',
+          category: 'hamburgers',
+          badge: 'Hamburger',
+          name: 'Le Fresh Fish',
+          priceSmall: 32,
+          priceLarge: 32,
+          hasSizes: false,
+          sizeLabel: '32 DH',
+          visual: 'burger',
+          desc: 'Poisson pané, cheddar, salade, sauce.',
+        },
+        {
+          id: 'burger-pita',
+          category: 'hamburgers',
+          badge: 'Hamburger',
+          name: 'Le Pita',
+          priceSmall: 43,
+          priceLarge: 43,
+          hasSizes: false,
+          sizeLabel: '43 DH',
+          visual: 'burger',
+          desc: 'Steak haché 100g, œuf, cheddar, salade, oignons, sauce.',
+        },
+        {
+          id: 'burger-mixte',
+          category: 'hamburgers',
+          badge: 'Hamburger',
+          name: 'Le Mixte',
+          priceSmall: 45,
+          priceLarge: 45,
+          hasSizes: false,
+          sizeLabel: '45 DH',
+          visual: 'burger',
+          desc: 'Steak haché 100g, chicken pané, cheddar, salade, sauce.',
+        },
+        {
+          id: 'burger-baps',
+          category: 'hamburgers',
+          badge: 'Hamburger',
+          name: "Le Bap's",
+          priceSmall: 46,
+          priceLarge: 46,
+          hasSizes: false,
+          sizeLabel: '46 DH',
+          visual: 'burger',
+          desc: 'Steak haché 100g, mixte, cheddar, salade, sauce.',
+        },
+        {
+          id: 'burger-double-cheeseburger',
+          category: 'hamburgers',
+          badge: 'Hamburger',
+          name: 'Le Double Cheeseburger',
+          priceSmall: 47,
+          priceLarge: 47,
+          hasSizes: false,
+          sizeLabel: '47 DH',
+          visual: 'burger',
+          desc: '2 steaks hachés 100g, cheddar, salade, sauce.',
+        },
+        {
+          id: 'burger-texan',
+          category: 'hamburgers',
+          badge: 'Hamburger',
+          name: 'Le Texan',
+          priceSmall: 53,
+          priceLarge: 53,
+          hasSizes: false,
+          sizeLabel: '53 DH',
+          visual: 'burger',
+          desc: '2 steaks hachés 100g, dinde fumée, oignons caramélisés, cheddar, salade, sauce.',
+        },
+        {
+          id: 'burger-options-spe',
+          category: 'hamburgers',
+          badge: 'Options Carte',
+          name: 'Chicken / French / Montagnard',
+          priceSmall: 42,
+          priceLarge: 42,
+          hasSizes: false,
+          sizeLabel: '42 DH',
+          visual: 'burger',
+          desc: 'Cordon bleu ou poulet croustillant, cheddar, salade, sauces (options Chicken, French ou Montagnard).',
+        },
+
+        // TACOS
+        {
+          id: 'tacos-poulet',
+          category: 'tacos',
+          badge: 'Tacos • Menu +10 DH',
+          name: 'Tacos Poulet',
+          priceSmall: 30,
+          priceLarge: 30,
+          hasSizes: false,
+          sizeLabel: '30 DH',
+          visual: 'tacos',
+          desc: 'Poulet mariné, frites, sauces. (Menu +10 DH • Gratinage +5 DH)',
+        },
+        {
+          id: 'tacos-nugget',
+          category: 'tacos',
+          badge: 'Tacos • Menu +10 DH',
+          name: 'Tacos Nugget',
+          priceSmall: 32,
+          priceLarge: 32,
+          hasSizes: false,
+          sizeLabel: '32 DH',
+          visual: 'tacos',
+          desc: 'Nuggets croustillants, frites, sauces. (Menu +10 DH • Gratinage +5 DH)',
+        },
+        {
+          id: 'tacos-kefta',
+          category: 'tacos',
+          badge: 'Tacos • Menu +10 DH',
+          name: 'Tacos Kefta',
+          priceSmall: 35,
+          priceLarge: 35,
+          hasSizes: false,
+          sizeLabel: '35 DH',
+          visual: 'tacos',
+          desc: 'Viande hachée assaisonnée, frites, sauces. (Menu +10 DH • Gratinage +5 DH)',
+        },
+        {
+          id: 'tacos-cordon-bleu',
+          category: 'tacos',
+          badge: 'Tacos • Menu +10 DH',
+          name: 'Tacos Cordon Bleu',
+          priceSmall: 35,
+          priceLarge: 35,
+          hasSizes: false,
+          sizeLabel: '35 DH',
+          visual: 'tacos',
+          desc: 'Cordon bleu, frites, sauces. (Menu +10 DH • Gratinage +5 DH)',
+        },
+        {
+          id: 'tacos-mixte',
+          category: 'tacos',
+          badge: 'Tacos • Menu +10 DH',
+          name: 'Tacos Mixte',
+          priceSmall: 38,
+          priceLarge: 38,
+          hasSizes: false,
+          sizeLabel: '38 DH',
+          visual: 'tacos',
+          desc: 'Poulet mariné et viande hachée, frites, sauces. (Menu +10 DH • Gratinage +5 DH)',
+        },
+        {
+          id: 'tacos-le-fresh',
+          category: 'tacos',
+          badge: 'Tacos • Menu +10 DH',
+          name: 'Tacos Le Fresh',
+          priceSmall: 40,
+          priceLarge: 40,
+          hasSizes: false,
+          sizeLabel: '40 DH',
+          visual: 'tacos',
+          desc: 'Poulet mariné, cheddar, frites, sauce fromagère. (Menu +10 DH • Gratinage +5 DH)',
+        },
+        {
+          id: 'tacos-le-boursin',
+          category: 'tacos',
+          badge: 'Tacos • Menu +10 DH',
+          name: 'Tacos Le Boursin',
+          priceSmall: 40,
+          priceLarge: 40,
+          hasSizes: false,
+          sizeLabel: '40 DH',
+          visual: 'tacos',
+          desc: 'Poulet mariné, boursin, emmental, oignons, sauce fromagère. (Menu +10 DH)',
+        },
+        {
+          id: 'tacos-mixte-deluxe',
+          category: 'tacos',
+          badge: 'Tacos • Menu +10 DH',
+          name: 'Tacos Le Mixte Deluxe',
+          priceSmall: 47,
+          priceLarge: 47,
+          hasSizes: false,
+          sizeLabel: '47 DH',
+          visual: 'tacos',
+          desc: 'Viande hachée, poulet mariné, cheddar, dinde fumée, oignons, tomate, boursin, sauce fromagère.',
+        },
+        {
+          id: 'tacos-bazooka-double',
+          category: 'tacos',
+          badge: 'Double Tacos • 2 Viandes',
+          name: 'Bazooka Double Tacos',
+          priceSmall: 56,
+          priceLarge: 56,
+          hasSizes: false,
+          sizeLabel: '56 DH',
+          visual: 'tacos',
+          desc: 'Format généreux avec 2 viandes au choix, frites et sauce fromagère maison.',
+        },
+
+        // SANDWICHS & EXTRAS
+        {
+          id: 'sandwich-americain',
+          category: 'sandwichs-extras',
+          badge: 'Sandwich',
+          name: "L'Américain",
+          priceSmall: 35,
+          priceLarge: 35,
+          hasSizes: false,
+          sizeLabel: '35 DH',
+          visual: 'snack',
+          desc: 'Viande hachée, cheddar, tomate, sauce fromagère, sauce.',
+        },
+        {
+          id: 'sandwich-chicken',
+          category: 'sandwichs-extras',
+          badge: 'Sandwich',
+          name: 'Le Chicken',
+          priceSmall: 36,
+          priceLarge: 36,
+          hasSizes: false,
+          sizeLabel: '36 DH',
+          visual: 'snack',
+          desc: 'Poulet mariné, cheddar, tomate, sauce fromagère, sauce.',
+        },
+        {
+          id: 'sandwich-mixte',
+          category: 'sandwichs-extras',
+          badge: 'Sandwich',
+          name: 'Le Mixte Sandwich',
+          priceSmall: 37,
+          priceLarge: 37,
+          hasSizes: false,
+          sizeLabel: '37 DH',
+          visual: 'snack',
+          desc: 'Viande hachée et poulet, cheddar, tomate, sauce fromagère, sauce.',
+        },
+        {
+          id: 'extra-6-nuggets',
+          category: 'sandwichs-extras',
+          badge: 'Extra',
+          name: '6 Nuggets',
+          priceSmall: 30,
+          priceLarge: 30,
+          hasSizes: false,
+          sizeLabel: '30 DH',
+          visual: 'snack',
+          desc: 'Portion de 6 nuggets croustillants avec sauce au choix.',
+        },
+        {
+          id: 'extra-frite',
+          category: 'sandwichs-extras',
+          badge: 'Extra',
+          name: 'Portion Frite',
+          priceSmall: 6,
+          priceLarge: 6,
+          hasSizes: false,
+          sizeLabel: '6 DH',
+          visual: 'snack',
+          desc: 'Frites dorées et croustillantes.',
+        },
+        {
+          id: 'extra-boisson',
+          category: 'sandwichs-extras',
+          badge: 'Boisson',
+          name: 'Boisson Fraîche',
+          priceSmall: 5,
+          priceLarge: 5,
+          hasSizes: false,
+          sizeLabel: '5 DH',
+          visual: 'snack',
+          desc: 'Boisson fraîche pour accompagner votre commande.',
+        },
+        {
+          id: 'extra-supplements-7dh',
+          category: 'sandwichs-extras',
+          badge: 'Supplément • +7 DH',
+          name: 'Supplément (Œuf, Fromages, Viande ou Sauce)',
+          priceSmall: 7,
+          priceLarge: 7,
+          hasSizes: false,
+          sizeLabel: '7 DH',
+          visual: 'snack',
+          desc: 'Œuf, Dinde fumée, Pepperoni, Rosti, Chèvre, Emmental, Mozzarella, Boursin, Cheddar ou Sauce fromagère maison.',
+        },
+      ];
+
+      let activeCategory = 'all';
+      let orderMode = 'À emporter';
+      // Selected size ('Small' | 'Large') per itemId
+      const selectedSizes = new Map();
+      // Basket keyed by `${itemId}__${size}` -> quantity
+      const basket = new Map();
+      const uploadedObjectUrls = [];
+
+      // DOM References
+      const menuGrid = document.getElementById('menuGrid');
+      const foodGalleryGrid = document.getElementById('foodGalleryGrid');
+      const menuSheetsGrid = document.getElementById('menuSheetsGrid');
+      const categoryTabs = document.querySelectorAll('.category-tab');
+      const orderModeBtns = document.querySelectorAll('.order-mode-btn');
+      const basketItemsContainer = document.getElementById('basketItemsContainer');
+      const clearBasketBtn = document.getElementById('clearBasketBtn');
+      const headerBasketCount = document.getElementById('headerBasketCount');
+      const basketCountText = document.getElementById('basketCountText');
+      const basketTotalText = document.getElementById('basketTotalText');
+      const whatsappPreviewText = document.getElementById('whatsappPreviewText');
+      const customerNameInput = document.getElementById('customerNameInput');
+      const orderNoteInput = document.getElementById('orderNoteInput');
+      const sendWhatsappBtn = document.getElementById('sendWhatsappBtn');
+      const copyMessageBtn = document.getElementById('copyMessageBtn');
+      const basketFeedback = document.getElementById('basketFeedback');
+      const openBasketBtn = document.getElementById('openBasketBtn');
+      const localPhotoUploadInput = document.getElementById('localPhotoUploadInput');
+      const customPhotosContainer = document.getElementById('customPhotosContainer');
+      const customPhotosGrid = document.getElementById('customPhotosGrid');
+      const clearCustomPhotosBtn = document.getElementById('clearCustomPhotosBtn');
+
+      // QR Modal References
+      const qrModal = document.getElementById('qrModal');
+      const openQrModalBtn = document.getElementById('openQrModalBtn');
+      const openQrModalBtnSection = document.getElementById('openQrModalBtnSection');
+      const closeQrModalBtn = document.getElementById('closeQrModalBtn');
+      const closeQrModalBtnBottom = document.getElementById('closeQrModalBtnBottom');
+
+      function getItemSize(item) {
+        if (!item.hasSizes) return 'Standard';
+        return selectedSizes.get(item.id) || 'Small';
+      }
+
+      function getItemPriceForSize(item, size) {
+        if (!item.hasSizes) return item.priceSmall;
+        return size === 'Large' ? item.priceLarge : item.priceSmall;
+      }
+
+      function getBasketKey(itemId, size) {
+        return `${itemId}__${size}`;
+      }
+
+      function showFeedback(message, isError) {
+        if (!basketFeedback) return;
+        basketFeedback.textContent = message;
+        basketFeedback.classList.remove('hidden', 'bg-red-50', 'text-red-800', 'border-red-200', 'bg-sage-bg', 'text-sage-deep', 'border-sage-soft');
+        if (isError) {
+          basketFeedback.classList.add('bg-red-50', 'text-red-800', 'border-red-200');
+        } else {
+          basketFeedback.classList.add('bg-sage-bg', 'text-sage-deep', 'border-sage-soft');
+        }
+      }
+
+      function hideFeedback() {
+        if (basketFeedback) {
+          basketFeedback.classList.add('hidden');
+        }
+      }
+
+      function getCompactBadgeSvg(visual) {
+        if (visual === 'pizza') {
+          return `<svg class="w-10 h-10 text-sage-brand" viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="#eef5f2" stroke="#3f7a68" stroke-width="2.5"/><circle cx="19" cy="19" r="3" fill="#3b6998"/><circle cx="29" cy="21" r="2.5" fill="#645a9e"/><circle cx="23" cy="30" r="3" fill="#3f7a68"/></svg>`;
+        }
+        if (visual === 'burger') {
+          return `<svg class="w-10 h-10 text-slatecool-brand" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M10 21C10 13 16 9 24 9C32 9 38 13 38 21H10Z" fill="#edf3f8" stroke="#3b6998" stroke-width="2.2"/><rect x="11" y="24" width="26" height="6" rx="3" fill="#645a9e"/><rect x="10" y="32" width="28" height="6" rx="3" fill="#3f7a68"/></svg>`;
+        }
+        if (visual === 'tacos') {
+          return `<svg class="w-10 h-10 text-lavender-brand" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M11 33L20 11L39 19L30 39L11 33Z" fill="#f3f1fa" stroke="#645a9e" stroke-width="2.2" stroke-linejoin="round"/><path d="M17 16L35 23M14 23L32 30" stroke="#3b6998" stroke-width="2" stroke-linecap="round"/></svg>`;
+        }
+        return `<svg class="w-10 h-10 text-sage-brand" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="10" y="12" width="28" height="24" rx="6" fill="#eef5f2" stroke="#3f7a68" stroke-width="2.2"/><path d="M16 21H32M16 27H28" stroke="#3b6998" stroke-width="2.5" stroke-linecap="round"/></svg>`;
+      }
+
+      // Render filtered menu cards with Small/Large toggle on pizzas
+      function renderMenu() {
+        try {
+          const filtered = activeCategory === 'all'
+            ? MENU_ITEMS
+            : MENU_ITEMS.filter((item) => item.category === activeCategory);
+
+          menuGrid.innerHTML = filtered.map((item) => {
+            const activeSize = getItemSize(item);
+            const activePrice = getItemPriceForSize(item, activeSize);
+            const basketKey = getBasketKey(item.id, activeSize);
+            const currentQty = basket.get(basketKey) || 0;
+
+            const sizeSelectorHtml = item.hasSizes
+              ? `
+                <div class="inline-flex rounded-xl bg-sage-bg p-1 border border-sage-soft mb-3" role="group" aria-label="Format pour ${item.name}">
+                  <button
+                    type="button"
+                    data-size-id="${item.id}"
+                    data-size="Small"
+                    class="size-toggle-btn px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${
+                      activeSize === 'Small'
+                        ? 'bg-sage-brand text-white shadow-2xs'
+                        : 'text-ink-secondary hover:text-ink-primary'
+                    }"
+                  >
+                    Small (${item.priceSmall} DH)
+                  </button>
+                  <button
+                    type="button"
+                    data-size-id="${item.id}"
+                    data-size="Large"
+                    class="size-toggle-btn px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${
+                      activeSize === 'Large'
+                        ? 'bg-slatecool-brand text-white shadow-2xs'
+                        : 'text-ink-secondary hover:text-ink-primary'
+                    }"
+                  >
+                    Large (${item.priceLarge} DH)
+                  </button>
+                </div>
+              `
+              : '';
+
+            const displayPriceBadge = item.hasSizes
+              ? `${activeSize} • ${activePrice} DH`
+              : (item.sizeLabel || `${item.priceSmall} DH`);
+
+            return `
+              <article class="card-3d animate-card-in bg-white rounded-3xl border border-sage-soft p-5 shadow-2xs flex flex-col justify-between gap-4">
+                <div>
+                  <div class="flex items-start justify-between gap-2 mb-2.5">
+                    <span class="inline-block px-2.5 py-1 rounded-lg bg-slatecool-bg border border-slatecool-soft text-slatecool-deep text-[11px] font-bold">
+                      ${item.badge}
+                    </span>
+                    <span class="px-3 py-1 rounded-xl bg-lavender-bg border border-lavender-soft text-lavender-deep font-extrabold text-xs sm:text-sm whitespace-nowrap">
+                      ${displayPriceBadge}
+                    </span>
+                  </div>
+
+                  <div class="flex items-center gap-3.5 mb-2">
+                    <div class="w-14 h-14 rounded-2xl bg-sage-bg border border-sage-soft flex items-center justify-center shrink-0">
+                      ${getCompactBadgeSvg(item.visual)}
+                    </div>
+                    <div>
+                      <h3 class="text-lg font-extrabold text-ink-primary leading-snug">${item.name}</h3>
+                      <p class="text-xs font-semibold text-ink-secondary">Prix : ${activePrice} DH</p>
+                    </div>
+                  </div>
+
+                  ${sizeSelectorHtml}
+
+                  <p class="text-xs sm:text-sm text-ink-secondary mt-1 leading-relaxed">${item.desc}</p>
+                </div>
+
+                <div class="pt-3 border-t border-sage-bg flex items-center justify-between gap-2">
+                  ${
+                    currentQty > 0
+                      ? `
+                        <div class="inline-flex items-center gap-2 bg-sage-bg border border-sage-soft rounded-xl p-1">
+                          <button type="button" data-action="dec" data-key="${basketKey}" class="qty-btn w-8 h-8 rounded-lg bg-white hover:bg-sage-soft font-bold text-ink-primary flex items-center justify-center transition cursor-pointer" aria-label="Retirer un ${item.name}">−</button>
+                          <span class="text-sm font-extrabold text-ink-primary min-w-[1.5rem] text-center">${currentQty}</span>
+                          <button type="button" data-action="inc" data-key="${basketKey}" class="qty-btn w-8 h-8 rounded-lg bg-sage-brand hover:bg-sage-deep font-bold text-white flex items-center justify-center transition cursor-pointer" aria-label="Ajouter un ${item.name}">+</button>
+                        </div>
+                        <span class="text-xs font-bold text-sage-deep">Dans le panier (${activeSize})</span>
+                      `
+                      : `
+                        <button
+                          type="button"
+                          data-action="inc"
+                          data-key="${basketKey}"
+                          class="qty-btn w-full py-2.5 px-4 rounded-xl bg-sage-brand hover:bg-sage-deep text-white text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 cursor-pointer"
+                        >
+                          <span>+ Ajouter ${item.hasSizes ? `(${activeSize} • ${activePrice} DH)` : `(${activePrice} DH)`}</span>
+                        </button>
+                      `
+                  }
+                </div>
+              </article>
+            `;
+          }).join('');
+        } catch (err) {
+          console.error('Error rendering menu:', err);
+        }
+      }
+
+      // Render visual gallery cards & menu sheets summary
+      function renderGalleryAndSheets() {
+        try {
+          if (foodGalleryGrid) {
+            foodGalleryGrid.innerHTML = FOOD_GALLERY_ITEMS.map((card, idx) => {
+              const borderPalette =
+                idx % 3 === 0
+                  ? 'border-sage-soft'
+                  : idx % 3 === 1
+                    ? 'border-slatecool-soft'
+                    : 'border-lavender-soft';
+              const tagPalette =
+                idx % 3 === 0
+                  ? 'bg-sage-bg text-sage-deep border-sage-soft'
+                  : idx % 3 === 1
+                    ? 'bg-slatecool-bg text-slatecool-deep border-slatecool-soft'
+                    : 'bg-lavender-bg text-lavender-deep border-lavender-soft';
+
+              return `
+                <article class="card-3d bg-white rounded-3xl border ${borderPalette} p-4 shadow-2xs flex flex-col justify-between">
+                  <div>
+                    <div class="mb-3 overflow-hidden rounded-2xl">
+                      ${getFoodArtwork(card.artKey)}
+                    </div>
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                      <span class="px-2.5 py-0.5 rounded-lg border text-[11px] font-bold ${tagPalette}">${card.category}</span>
+                      <span class="text-[11px] font-semibold text-ink-secondary">${card.refTag}</span>
+                    </div>
+                    <h3 class="font-extrabold text-base text-ink-primary">${card.title}</h3>
+                    <p class="text-xs text-ink-secondary mt-1 leading-relaxed">${card.caption}</p>
+                  </div>
+                </article>
+              `;
+            }).join('');
+          }
+
+          if (menuSheetsGrid) {
+            menuSheetsGrid.innerHTML = MENU_SHEETS_SUMMARY.map((sheet) => `
+              <div class="rounded-2xl border p-4 ${sheet.accentClass}">
+                <h4 class="font-extrabold text-sm text-ink-primary mb-1">${sheet.sheet}</h4>
+                <p class="text-xs text-ink-secondary leading-relaxed">${sheet.detail}</p>
+              </div>
+            `).join('');
+          }
+        } catch (err) {
+          console.error('Error rendering gallery:', err);
+        }
+      }
+
+      // Parse basketKey (`itemId__size`) back to item & size
+      function resolveBasketEntry(key) {
+        const parts = key.split('__');
+        const itemId = parts[0];
+        const size = parts[1] || 'Standard';
+        const item = MENU_ITEMS.find((m) => m.id === itemId);
+        if (!item) return null;
+        const unitPrice = item.hasSizes ? getItemPriceForSize(item, size) : item.priceSmall;
+        const label = item.hasSizes ? `${item.name} (${size})` : item.name;
+        return { item, size, unitPrice, label };
+      }
+
+      // Build WhatsApp message string from current state
+      function buildWhatsappMessage() {
+        const customerName = customerNameInput.value.trim();
+        const note = orderNoteInput.value.trim();
+
+        let totalItems = 0;
+        let totalAmount = 0;
+        const lines = [];
+
+        basket.forEach((qty, key) => {
+          const entry = resolveBasketEntry(key);
+          if (entry && qty > 0) {
+            totalItems += qty;
+            const lineTotal = entry.unitPrice * qty;
+            totalAmount += lineTotal;
+            lines.push(`• ${qty}x ${entry.label} (${lineTotal} DH)`);
+          }
+        });
+
+        let msg = `Bonjour Fresh Pizz' (Kénitra),\nJe souhaite commander (${orderMode}) :\n\n`;
+        if (lines.length > 0) {
+          msg += `${lines.join('\n')}\n\nTotal estimé : ${totalAmount} DH (${totalItems} article${totalItems > 1 ? 's' : ''})`;
+        } else {
+          msg += `• [Ajoutez vos articles depuis la carte]`;
+        }
+
+        if (customerName) {
+          msg += `\nClient / Adresse : ${customerName}`;
+        }
+        if (note) {
+          msg += `\nRemarque : ${note}`;
+        }
+
+        return { text: msg, totalItems, totalAmount };
+      }
+
+      // Update basket UI, counts, total, and WhatsApp preview
+      function renderBasket() {
+        try {
+          const { text, totalItems, totalAmount } = buildWhatsappMessage();
+
+          headerBasketCount.textContent = String(totalItems);
+          basketCountText.textContent = String(totalItems);
+          basketTotalText.textContent = `${totalAmount} DH`;
+          whatsappPreviewText.textContent = text;
+
+          if (totalItems === 0) {
+            clearBasketBtn.classList.add('hidden');
+            basketItemsContainer.innerHTML = `
+              <div id="emptyBasketState" class="text-center py-8 px-4 rounded-2xl bg-sage-bg border border-dashed border-sage-soft">
+                <p class="text-sm font-semibold text-ink-primary">Votre panier est vide</p>
+                <p class="text-xs text-ink-secondary mt-1">Cliquez sur « + Ajouter » sur un plat pour préparer votre commande WhatsApp.</p>
+              </div>
+            `;
+            return;
+          }
+
+          clearBasketBtn.classList.remove('hidden');
+          const rows = [];
+          basket.forEach((qty, key) => {
+            const entry = resolveBasketEntry(key);
+            if (!entry || qty <= 0) return;
+            rows.push(`
+              <div class="flex items-center justify-between gap-3 bg-sage-bg border border-sage-soft rounded-2xl p-3">
+                <div class="min-w-0">
+                  <p class="text-sm font-bold text-ink-primary truncate">${entry.label}</p>
+                  <p class="text-xs text-ink-secondary">${entry.unitPrice} DH × ${qty} = <strong class="text-ink-primary">${entry.unitPrice * qty} DH</strong></p>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" data-action="dec" data-key="${key}" class="qty-btn w-7 h-7 rounded-lg bg-white border border-sage-soft hover:bg-sage-soft font-bold text-xs flex items-center justify-center cursor-pointer" aria-label="Diminuer ${entry.label}">−</button>
+                  <span class="text-xs font-extrabold w-5 text-center">${qty}</span>
+                  <button type="button" data-action="inc" data-key="${key}" class="qty-btn w-7 h-7 rounded-lg bg-sage-brand hover:bg-sage-deep text-white font-bold text-xs flex items-center justify-center cursor-pointer" aria-label="Augmenter ${entry.label}">+</button>
+                </div>
+              </div>
+            `);
+          });
+          basketItemsContainer.innerHTML = rows.join('');
+        } catch (err) {
+          console.error('Error rendering basket:', err);
+        }
+      }
+
+      // Modify quantity for a basketKey
+      function updateQuantity(key, delta) {
+        hideFeedback();
+        const current = basket.get(key) || 0;
+        const next = Math.max(0, current + delta);
+        if (next === 0) {
+          basket.delete(key);
+        } else {
+          basket.set(key, next);
+        }
+        renderMenu();
+        renderBasket();
+      }
+
+      // Event Delegation for Size Toggle & Menu/Basket Quantity Buttons
+      document.addEventListener('click', (event) => {
+        const sizeBtn = event.target.closest('.size-toggle-btn');
+        if (sizeBtn) {
+          const itemId = sizeBtn.getAttribute('data-size-id');
+          const size = sizeBtn.getAttribute('data-size');
+          if (itemId && size) {
+            selectedSizes.set(itemId, size);
+            renderMenu();
+          }
+          return;
+        }
+
+        const btn = event.target.closest('.qty-btn');
+        if (!btn) return;
+        const key = btn.getAttribute('data-key');
+        const action = btn.getAttribute('data-action');
+        if (!key || !action) return;
+        updateQuantity(key, action === 'inc' ? 1 : -1);
+      });
+
+      // Local photo upload handler using URL.createObjectURL
+      if (localPhotoUploadInput) {
+        localPhotoUploadInput.addEventListener('change', (event) => {
+          const files = event.target.files;
+          if (!files || files.length === 0) return;
+
+          customPhotosContainer.classList.remove('hidden');
+          Array.from(files).forEach((file) => {
+            if (!file.type.startsWith('image/')) return;
+            const url = URL.createObjectURL(file);
+            uploadedObjectUrls.push(url);
+            const card = document.createElement('div');
+            card.className = 'rounded-2xl overflow-hidden border border-slatecool-soft bg-slatecool-bg/40 p-2 flex flex-col gap-1.5';
+            card.innerHTML = `
+              <img src="${url}" alt="${file.name}" class="w-full h-28 object-cover rounded-xl" />
+              <span class="text-[11px] font-semibold text-ink-secondary truncate">${file.name}</span>
+            `;
+            customPhotosGrid.appendChild(card);
+          });
+          localPhotoUploadInput.value = '';
+        });
+      }
+
+      if (clearCustomPhotosBtn) {
+        clearCustomPhotosBtn.addEventListener('click', () => {
+          uploadedObjectUrls.forEach((url) => URL.revokeObjectURL(url));
+          uploadedObjectUrls.length = 0;
+          customPhotosGrid.innerHTML = '';
+          customPhotosContainer.classList.add('hidden');
+        });
+      }
+
+      // Category Filter Tabs
+      categoryTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          activeCategory = tab.getAttribute('data-category') || 'all';
+          categoryTabs.forEach((t) => {
+            const isSelected = t === tab;
+            t.setAttribute('aria-selected', String(isSelected));
+            if (isSelected) {
+              t.className = 'category-tab active px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-sage-brand text-white shadow-sm transition cursor-pointer';
+            } else {
+              t.className = 'category-tab px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-ink-secondary hover:bg-sage-soft/50 border border-sage-soft transition cursor-pointer';
+            }
+          });
+          renderMenu();
+        });
+      });
+
+      // Order Mode Toggle (À emporter / Livraison)
+      orderModeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          orderMode = btn.getAttribute('data-mode') || 'À emporter';
+          orderModeBtns.forEach((b) => {
+            const active = b === btn;
+            b.className = active
+              ? 'order-mode-btn active py-2 px-3 rounded-xl text-xs font-bold border border-sage-brand bg-sage-brand text-white transition cursor-pointer'
+              : 'order-mode-btn py-2 px-3 rounded-xl text-xs font-bold border border-slatecool-soft bg-slatecool-bg text-slatecool-deep hover:bg-slatecool-soft transition cursor-pointer';
+          });
+          renderBasket();
+        });
+      });
+
+      // Live updates when customer name or note changes
+      customerNameInput.addEventListener('input', renderBasket);
+      orderNoteInput.addEventListener('input', renderBasket);
+
+      // Clear basket button
+      clearBasketBtn.addEventListener('click', () => {
+        basket.clear();
+        hideFeedback();
+        renderMenu();
+        renderBasket();
+      });
+
+      // Scroll to basket on header button click
+      openBasketBtn.addEventListener('click', () => {
+        const panierEl = document.getElementById('panier');
+        if (panierEl) {
+          panierEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+
+      // Send Order to WhatsApp (+212631099792)
+      sendWhatsappBtn.addEventListener('click', () => {
+        const { text, totalItems } = buildWhatsappMessage();
+        if (totalItems === 0) {
+          showFeedback('Veuillez ajouter au moins un article au panier avant d’envoyer sur WhatsApp.', true);
+          return;
+        }
+        const waUrl = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(text)}`;
+        showFeedback('Message prêt ! Ouverture de WhatsApp vers +212 6 31 09 97 92...', false);
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+      });
+
+      // Copy message helper compatible with iFrame/sandbox environments
+      copyMessageBtn.addEventListener('click', () => {
+        const { text } = buildWhatsappMessage();
+        try {
+          const tempArea = document.createElement('textarea');
+          tempArea.value = text;
+          tempArea.setAttribute('readonly', '');
+          tempArea.style.position = 'absolute';
+          tempArea.style.left = '-9999px';
+          document.body.appendChild(tempArea);
+          tempArea.select();
+          const copied = document.execCommand('copy');
+          document.body.removeChild(tempArea);
+          if (copied) {
+            showFeedback('Le message de commande a été copié dans le presse-papiers.', false);
+          } else {
+            showFeedback('Sélectionnez le texte dans l’aperçu ci-dessus pour le copier.', true);
+          }
+        } catch (err) {
+          showFeedback('Impossible de copier automatiquement dans cet environnement.', true);
+        }
+      });
+
+      // QR Modal Open/Close Handlers
+      function openQrModal() {
+        qrModal.classList.remove('hidden');
+        qrModal.classList.add('flex');
+      }
+
+      function closeQrModal() {
+        qrModal.classList.add('hidden');
+        qrModal.classList.remove('flex');
+      }
+
+      if (openQrModalBtn) openQrModalBtn.addEventListener('click', openQrModal);
+      if (openQrModalBtnSection) openQrModalBtnSection.addEventListener('click', openQrModal);
+      if (closeQrModalBtn) closeQrModalBtn.addEventListener('click', closeQrModal);
+      if (closeQrModalBtnBottom) closeQrModalBtnBottom.addEventListener('click', closeQrModal);
+
+      qrModal.addEventListener('click', (e) => {
+        if (e.target === qrModal) {
+          closeQrModal();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !qrModal.classList.contains('hidden')) {
+          closeQrModal();
+        }
+      });
+
+      // Set current year dynamically
+      const yearEl = document.getElementById('currentYear');
+      if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+      }
+
+      // Initial render
+      renderMenu();
+      renderGalleryAndSheets();
+      renderBasket();
+    })();
+  </script>
+</body>
+</html>
